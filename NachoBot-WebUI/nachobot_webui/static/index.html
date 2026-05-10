@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NachoBot Launch Studio</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">NB</div>
+          <div>
+            <h1>NachoBot</h1>
+            <p>Launch Studio</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Setup sections">
+          <a href="#overview" class="nav-item active"><span>01</span>Overview</a>
+          <a href="#components" class="nav-item"><span>02</span>Components</a>
+          <a href="#model" class="nav-item"><span>AI</span>Model</a>
+          <a href="#platforms" class="nav-item"><span>ON</span>Platforms</a>
+          <a href="#voice" class="nav-item"><span>VO</span>Voice</a>
+          <a href="#monitor" class="nav-item"><span>LOG</span>Monitor</a>
+        </nav>
+
+        <section class="mascot-card" aria-label="Local setup notice">
+          <img class="mini-art" src="/assets/nachobot.png" alt="" />
+          <h2>Local-only setup</h2>
+          <p>Secrets stay on this machine. Models and GPT-SoVITS are never bundled.</p>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar" id="overview">
+          <div>
+            <p class="eyebrow">Cute local deployment console</p>
+            <h2>NachoBot launch studio</h2>
+            <p id="repoRoot">Repository: checking...</p>
+          </div>
+          <div class="actions">
+            <button id="refreshEnv" type="button" class="soft">Check env</button>
+            <button id="refreshStatus" type="button" class="soft">Status</button>
+            <button id="startServicesTop" type="button" class="primary">Launch</button>
+          </div>
+        </header>
+
+        <section class="hero-card">
+          <div class="hero-copy">
+            <div class="status-tags">
+              <span class="tag mint">Electron</span>
+              <span class="tag sky">FastAPI</span>
+              <span class="tag lemon">External GPT-SoVITS</span>
+            </div>
+            <h3>Bring the virtual character online without hand-editing every config.</h3>
+            <p>
+              Pick components, fill the required fields, preview generated commands, then start Docker or local services from one friendly panel.
+            </p>
+            <div class="hero-actions">
+              <button id="dryRunTop" type="button" class="primary">Preview launch plan</button>
+              <button id="applyConfigTop" type="button" class="secondary">Apply config</button>
+            </div>
+          </div>
+          <div class="mascot-stage" aria-label="NachoBot character artwork">
+            <div class="mascot-halo"></div>
+            <img class="main-art" src="/assets/nachobot.png" alt="NachoBot character artwork" />
+            <span class="art-badge">VTuber ready</span>
+          </div>
+        </section>
+
+        <section class="layout">
+          <form id="planForm" class="setup-stack">
+            <section class="panel mode-panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Install plan</p>
+                  <h3>Deployment mode</h3>
+                </div>
+                <select id="mode" name="mode">
+                  <option value="docker">Docker</option>
+                  <option value="local">Local</option>
+                </select>
+              </div>
+              <div class="step-strip" aria-label="Setup steps">
+                <span class="active">Environment</span>
+                <span>Model</span>
+                <span>Platforms</span>
+                <span>Voice</span>
+                <span>Launch</span>
+              </div>
+            </section>
+
+            <fieldset class="panel" id="components">
+              <legend>Deployment party</legend>
+              <p class="section-note">Choose the services that should be configured and managed by the launcher.</p>
+              <div id="componentsGrid" class="component-grid"></div>
+            </fieldset>
+
+            <fieldset class="panel two-col" id="model">
+              <legend>AI model</legend>
+              <label>Provider <input name="llm.provider_name" value="Custom" /></label>
+              <label>Client
+                <select name="llm.client_type">
+                  <option value="openai">OpenAI-compatible</option>
+                  <option value="gemini">Gemini</option>
+                </select>
+              </label>
+              <label class="wide">Base URL <input name="llm.base_url" value="https://api.openai.com/v1" /></label>
+              <label class="wide">API Key <input name="llm.api_key" type="password" autocomplete="off" /></label>
+              <label>Chat Model <input name="llm.chat_model" value="gpt-4.1-mini" /></label>
+              <label>Timeout <input name="llm.timeout" type="number" min="5" value="60" /></label>
+            </fieldset>
+
+            <fieldset class="panel two-col">
+              <legend>Character</legend>
+              <label>Platform <input name="bot.platform" value="qq" /></label>
+              <label>Nickname <input name="bot.nickname" value="NachoBot" /></label>
+              <label>QQ Account <input name="bot.qq_account" /></label>
+              <label>Interest <input name="bot.interest" /></label>
+              <label class="wide">Personality <textarea name="bot.personality" rows="3"></textarea></label>
+              <label class="wide">Reply Style <textarea name="bot.reply_style" rows="3"></textarea></label>
+            </fieldset>
+
+            <fieldset class="panel two-col" id="platforms">
+              <legend>Platforms</legend>
+              <label>NapCat Host <input name="platform.napcat_host" value="localhost" /></label>
+              <label>NapCat Port <input name="platform.napcat_port" type="number" value="8095" /></label>
+              <label>NapCat Token <input name="platform.napcat_token" type="password" /></label>
+              <label>NapCat Shell Path <input name="napcat_shell_path" placeholder="C:\\path\\NapCat.Shell" /></label>
+              <label>Discord Token <input name="platform.discord_token" type="password" /></label>
+              <label>Discord App ID <input name="platform.discord_app_id" /></label>
+              <label>Bilibili Account <input name="platform.bilibili_bot_account" /></label>
+              <label>Bilibili Rooms <input name="platform.bilibili_room_ids" placeholder="123,456" /></label>
+              <label class="wide">Koishi OneBot URL <input name="platform.koishi_onebot_url" value="ws://127.0.0.1:5140/onebot/v11/ws" /></label>
+            </fieldset>
+
+            <fieldset class="panel two-col" id="voice">
+              <legend>TTS / GPT-SoVITS</legend>
+              <label class="switch"><input name="tts.enabled" type="checkbox" /> Enable TTS</label>
+              <label>GPT-SoVITS Path <input name="tts.gpt_sovits_dir" placeholder="C:\\path\\GPT-SoVITS" /></label>
+              <label>GPT Model <input name="tts.gpt_model" placeholder="ncnk.ckpt" /></label>
+              <label>SoVITS Model <input name="tts.sovits_model" placeholder="ncnk_fin.pth" /></label>
+              <label>Reference Audio <input name="tts.ref_audio_path" placeholder="default.wav" /></label>
+              <label>Speaker <input name="tts.speaker" value="NachoChan" /></label>
+              <label class="wide">Prompt Text <textarea name="tts.prompt_text" rows="2"></textarea></label>
+            </fieldset>
+
+            <fieldset class="panel two-col">
+              <legend>Live2D / Bilibili</legend>
+              <label class="switch"><input name="live.enabled" type="checkbox" /> Enable Live</label>
+              <label class="switch"><input name="live.live2d_enabled" type="checkbox" /> Enable Live2D</label>
+              <label class="wide">Model Path <input name="live.live2d_model_path" value="./resources/NachoBot/Nachobot.model3.json" /></label>
+              <label>Width <input name="live.live2d_width" type="number" value="1600" /></label>
+              <label>Height <input name="live.live2d_height" type="number" value="2000" /></label>
+              <label>Scale <input name="live.live2d_scale" type="number" step="0.1" value="1" /></label>
+            </fieldset>
+
+            <div class="panel command-bar">
+              <button id="applyConfig" type="button" class="secondary">Apply Config</button>
+              <button id="dryRun" type="button" class="soft">Dry Run</button>
+              <button id="startServices" type="button" class="primary">Start</button>
+              <button id="stopServices" type="button" class="danger">Stop</button>
+            </div>
+          </form>
+
+          <aside class="monitor" id="monitor">
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Readiness</p>
+                  <h3>Environment</h3>
+                </div>
+              </div>
+              <div id="envOutput" class="status-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Service party</p>
+                  <h3>Runtime status</h3>
+                </div>
+              </div>
+              <div id="serviceOutput" class="service-grid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="section-head">
+                <div>
+                  <p class="eyebrow">Live tail</p>
+                  <h3>Logs</h3>
+                </div>
+                <select id="logService"></select>
+              </div>
+              <pre id="logOutput" class="log"></pre>
+            </section>
+          </aside>
+        </section>
+
+        <section class="panel output-panel">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h3>Command and API output</h3>
+            </div>
+          </div>
+          <pre id="output"></pre>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

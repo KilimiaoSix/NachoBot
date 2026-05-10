@@ -1,0 +1,28 @@
+[project]
+name = "nachobot-webui"
+version = "0.1.0"
+description = "Local WebUI and installer backend for NachoBot."
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.116.0",
+    "pydantic>=2.11.0",
+    "uvicorn>=0.35.0",
+    "psutil>=7.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.28.0",
+    "pytest>=8.3.0",
+    "pyinstaller>=6.11.0",
+]
+
+[project.scripts]
+nachobot-webui = "nachobot_webui.__main__:main"
+
+[tool.setuptools.package-data]
+nachobot_webui = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
